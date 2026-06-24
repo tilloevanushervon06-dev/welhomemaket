@@ -1,0 +1,1991 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WelHome — Люстры, декор и картины</title>
+<style>
+  @import url('https://cdn.jsdelivr.net/fontsource/fonts/playfair-display@latest/cyrillic-400-normal.css');
+  @import url('https://cdn.jsdelivr.net/fontsource/fonts/playfair-display@latest/cyrillic-700-normal.css');
+  @import url('https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/cyrillic-400-normal.css');
+  @import url('https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/cyrillic-500-normal.css');
+  @import url('https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/cyrillic-600-normal.css');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  :root {
+    --bg-dark: #1a1f14;
+    --bg-card: #242b1c;
+    --bg-card-hover: #2d3624;
+    --olive: #8B9A5C;
+    --olive-light: #A4B574;
+    --olive-dark: #6B7F3A;
+    --olive-glow: rgba(139, 154, 92, 0.3);
+    --cream: #f5f5e8;
+    --text: #f5f5e8;
+    --text-muted: #9a9a85;
+    --border: #3a4228;
+    --gold: #c9a961;
+    --gold-light: #e8d5a3;
+  }
+
+  html { scroll-behavior: smooth; }
+  
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg-dark);
+    color: var(--text);
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* ===== LUXURY LOADING SCREEN ===== */
+  #loader {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at center, #1f2618 0%, #0f1209 100%);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1), visibility 1.2s ease;
+  }
+  #loader.hidden {
+    opacity: 0;
+    visibility: hidden;
+  }
+  
+  .loader-logo-wrapper {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .loader-logo {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background-image: url('https://image.qwenlm.ai/public_source/fac18e0a-826d-42eb-b71a-f437dd55fe16/1f63ed21c-00e6-4611-805b-045d3086c4e5.png');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    z-index: 2;
+    box-shadow: 
+      0 0 60px rgba(201, 169, 97, 0.4),
+      0 0 120px rgba(201, 169, 97, 0.2),
+      inset 0 0 30px rgba(201, 169, 97, 0.1);
+    animation: logoReveal 1.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    opacity: 0;
+  }
+  
+  @keyframes logoReveal {
+    0% {
+      opacity: 0;
+      transform: scale(0.3) rotate(-180deg);
+      filter: blur(10px);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+      filter: blur(0);
+    }
+  }
+  
+  .loader-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  
+  .loader-ring-1 {
+    width: 180px;
+    height: 180px;
+    border-top-color: var(--gold);
+    border-right-color: var(--gold);
+    animation: rotateRing1 3s linear infinite;
+    opacity: 0;
+    animation-delay: 0.3s;
+  }
+  
+  .loader-ring-2 {
+    width: 160px;
+    height: 160px;
+    border-bottom-color: var(--gold-light);
+    border-left-color: var(--gold-light);
+    animation: rotateRing2 2.5s linear infinite;
+    opacity: 0;
+    animation-delay: 0.5s;
+  }
+  
+  @keyframes rotateRing1 {
+    0% { transform: translate(-50%, -50%) rotate(0deg); opacity: 0.6; }
+    50% { opacity: 1; }
+    100% { transform: translate(-50%, -50%) rotate(360deg); opacity: 0.6; }
+  }
+  
+  @keyframes rotateRing2 {
+    0% { transform: translate(-50%, -50%) rotate(0deg); opacity: 0.4; }
+    50% { opacity: 0.8; }
+    100% { transform: translate(-50%, -50%) rotate(-360deg); opacity: 0.4; }
+  }
+  
+  .particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: var(--gold);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--gold), 0 0 20px var(--gold-light);
+    opacity: 0;
+  }
+  
+  .particle:nth-child(1) { animation: particleFloat 2s ease-in-out infinite 0.2s; }
+  .particle:nth-child(2) { animation: particleFloat 2s ease-in-out infinite 0.4s; }
+  .particle:nth-child(3) { animation: particleFloat 2s ease-in-out infinite 0.6s; }
+  .particle:nth-child(4) { animation: particleFloat 2s ease-in-out infinite 0.8s; }
+  .particle:nth-child(5) { animation: particleFloat 2s ease-in-out infinite 1s; }
+  .particle:nth-child(6) { animation: particleFloat 2s ease-in-out infinite 1.2s; }
+  
+  @keyframes particleFloat {
+    0%, 100% {
+      opacity: 0;
+      transform: translate(0, 0) scale(0);
+    }
+    50% {
+      opacity: 1;
+      transform: translate(var(--tx), var(--ty)) scale(1);
+    }
+  }
+  
+  .loader-text {
+    margin-top: 40px;
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 8px;
+    overflow: hidden;
+  }
+  
+  .loader-text span {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: letterReveal 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+  
+  .loader-text span:nth-child(1) { animation-delay: 1s; }
+  .loader-text span:nth-child(2) { animation-delay: 1.1s; }
+  .loader-text span:nth-child(3) { animation-delay: 1.2s; }
+  .loader-text span:nth-child(4) { animation-delay: 1.3s; }
+  .loader-text span:nth-child(5) { animation-delay: 1.4s; }
+  .loader-text span:nth-child(6) { animation-delay: 1.5s; }
+  .loader-text span:nth-child(7) { animation-delay: 1.6s; }
+  
+  @keyframes letterReveal {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .loader-bar-container {
+    margin-top: 30px;
+    width: 240px;
+    height: 1px;
+    background: rgba(201, 169, 97, 0.2);
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    animation: fadeIn 0.5s ease 1.8s forwards;
+  }
+  
+  .loader-bar {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent);
+    animation: luxuryProgress 2s cubic-bezier(0.4, 0, 0.2, 1) 2s forwards;
+    position: relative;
+  }
+  
+  .loader-bar::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+    filter: blur(2px);
+    animation: shimmer 1.5s ease-in-out infinite;
+  }
+  
+  @keyframes luxuryProgress {
+    0% { width: 0; }
+    100% { width: 100%; }
+  }
+  
+  @keyframes shimmer {
+    0%, 100% { opacity: 0.3; transform: translateX(-100%); }
+    50% { opacity: 1; transform: translateX(100%); }
+  }
+  
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(180deg, rgba(26,31,20,0.95) 0%, rgba(26,31,20,0) 100%);
+    backdrop-filter: blur(10px);
+    transition: all 0.4s ease;
+  }
+  header.scrolled {
+    background: rgba(26,31,20,0.95);
+    padding: 15px 40px;
+    border-bottom: 1px solid var(--border);
+  }
+  .logo-area {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+  }
+  .logo-img {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-image: url('https://image.qwenlm.ai/public_source/fac18e0a-826d-42eb-b71a-f437dd55fe16/1f63ed21c-00e6-4611-805b-045d3086c4e5.png');
+    background-size: cover;
+    background-position: center;
+    border: 2px solid var(--gold);
+    box-shadow: 0 0 15px rgba(201, 169, 97, 0.3);
+  }
+  .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--gold);
+    letter-spacing: 2px;
+  }
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .lang-switch {
+    display: flex;
+    gap: 4px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 4px;
+  }
+  .lang-btn {
+    padding: 6px 14px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-radius: 16px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+  }
+  .lang-btn.active {
+    background: var(--olive);
+    color: var(--bg-dark);
+  }
+  .cart-btn {
+    position: relative;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+  }
+  .cart-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+  .cart-count {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    background: var(--gold);
+    color: var(--bg-dark);
+    font-size: 11px;
+    font-weight: 600;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .burger {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: transparent;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: all 0.3s ease;
+  }
+  .burger:hover { border-color: var(--gold); }
+  .burger span {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: var(--text);
+    transition: all 0.3s ease;
+  }
+  .burger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .burger.active span:nth-child(2) { opacity: 0; }
+  .burger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* ===== MENU ===== */
+  .menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(10px);
+    z-index: 99;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s ease;
+  }
+  .menu-overlay.active { opacity: 1; visibility: visible; }
+  .menu-panel {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 400px;
+    max-width: 100vw;
+    height: 100vh;
+    background: var(--bg-card);
+    z-index: 100;
+    padding: 100px 40px 40px;
+    transition: right 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    border-left: 1px solid var(--border);
+    overflow-y: auto;
+  }
+  .menu-panel.active { right: 0; }
+  .menu-item {
+    display: block;
+    width: 100%;
+    padding: 20px 0;
+    background: none;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    font-size: 22px;
+    font-family: 'Playfair Display', serif;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    letter-spacing: 1px;
+  }
+  .menu-item:hover {
+    color: var(--gold);
+    padding-left: 15px;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 20px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg-image {
+    position: absolute;
+    inset: 0;
+    background-image: url('https://image.qwenlm.ai/public_source/fac18e0a-826d-42eb-b71a-f437dd55fe16/143e13340-d8cb-4be6-b8af-420277850494.png');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.12;
+    filter: blur(2px);
+    pointer-events: none;
+    z-index: 0;
+    animation: heroBgFade 8s ease-in-out infinite alternate;
+  }
+  @keyframes heroBgFade {
+    0% { opacity: 0.08; transform: scale(1); }
+    100% { opacity: 0.15; transform: scale(1.05); }
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, rgba(201,169,97,0.2) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+  }
+  .hero-logo {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background-image: url('https://image.qwenlm.ai/public_source/fac18e0a-826d-42eb-b71a-f437dd55fe16/1f63ed21c-00e6-4611-805b-045d3086c4e5.png');
+    background-size: cover;
+    background-position: center;
+    margin: 0 auto 40px;
+    border: 3px solid var(--gold);
+    box-shadow: 
+      0 0 80px rgba(201, 169, 97, 0.4),
+      0 0 160px rgba(201, 169, 97, 0.2);
+    animation: heroFloat 4s ease-in-out infinite;
+  }
+  @keyframes heroFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 7vw, 80px);
+    color: var(--gold);
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeInUp 1s ease 0.5s forwards;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.5);
+  }
+  .hero-subtitle {
+    font-size: clamp(14px, 2vw, 18px);
+    color: var(--cream);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeInUp 1s ease 0.8s forwards;
+  }
+  .hero-desc {
+    font-size: 16px;
+    color: var(--cream);
+    line-height: 1.7;
+    max-width: 600px;
+    margin: 0 auto 40px;
+    opacity: 0;
+    animation: fadeInUp 1s ease 1.1s forwards;
+    text-shadow: 0 1px 10px rgba(0,0,0,0.5);
+  }
+  .hero-btn {
+    display: inline-block;
+    padding: 16px 40px;
+    background: var(--gold);
+    color: var(--bg-dark);
+    text-decoration: none;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    opacity: 0;
+    animation: fadeInUp 1s ease 1.4s forwards;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  .hero-btn:hover {
+    background: var(--gold-light);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(201, 169, 97, 0.4);
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== SECTIONS ===== */
+  .section {
+    padding: 100px 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: none;
+    position: relative;
+  }
+  .section.active {
+    display: block;
+    animation: fadeIn 0.6s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    color: var(--gold);
+    text-align: center;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+  }
+  .section-subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    margin-bottom: 60px;
+    font-size: 16px;
+    letter-spacing: 1px;
+  }
+
+  /* ===== CATALOG ===== */
+  .catalog-filters {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 50px;
+    flex-wrap: wrap;
+  }
+  .filter-btn {
+    padding: 10px 24px;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s ease;
+  }
+  .filter-btn.active, .filter-btn:hover {
+    background: var(--gold);
+    color: var(--bg-dark);
+    border-color: var(--gold);
+  }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+  }
+  .product-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    opacity: 0;
+    animation: fadeInUp 0.6s ease forwards;
+  }
+  .product-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--gold);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+  }
+  .product-img {
+    width: 100%;
+    height: 260px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+    background-color: var(--bg-card-hover);
+  }
+  .product-img::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 60%, rgba(0,0,0,0.6) 100%);
+  }
+  .product-info { padding: 20px; }
+  .product-category {
+    font-size: 11px;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+  .product-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    margin-bottom: 10px;
+    color: var(--text);
+  }
+  .product-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 15px;
+    line-height: 1.5;
+  }
+  .product-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .product-price {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--gold);
+  }
+  .add-cart-btn {
+    padding: 8px 16px;
+    background: var(--gold);
+    color: var(--bg-dark);
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+  .add-cart-btn:hover { background: var(--gold-light); transform: scale(1.05); }
+  .add-cart-btn.added {
+    background: var(--olive-dark);
+    color: var(--cream);
+  }
+
+  /* ===== CONTACT / CONNECTION ===== */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+  }
+  .contact-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 40px 30px;
+    text-align: center;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    color: var(--text);
+    display: block;
+  }
+  .contact-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-5px);
+  }
+  .contact-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+  }
+  .contact-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    margin-bottom: 10px;
+    color: var(--gold);
+  }
+  .contact-value {
+    color: var(--text-muted);
+    font-size: 15px;
+  }
+
+  /* ===== FORM ===== */
+  .form-container {
+    max-width: 600px;
+    margin: 0 auto;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 40px;
+  }
+  .form-group { margin-bottom: 20px; }
+  .form-label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .form-input, .form-textarea {
+    width: 100%;
+    padding: 14px 18px;
+    background: var(--bg-dark);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-size: 15px;
+    font-family: inherit;
+    transition: all 0.3s ease;
+  }
+  .form-input:focus, .form-textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+  }
+  .form-textarea { min-height: 120px; resize: vertical; }
+  .submit-btn {
+    width: 100%;
+    padding: 16px;
+    background: var(--gold);
+    color: var(--bg-dark);
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .submit-btn:hover { background: var(--gold-light); }
+
+  /* ===== ADDRESS ===== */
+  .address-container { max-width: 800px; margin: 0 auto; text-align: center; }
+  .address-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 50px 40px;
+    margin-top: 40px;
+  }
+  .address-icon { font-size: 48px; margin-bottom: 20px; }
+  .address-text {
+    font-size: 20px;
+    color: var(--text);
+    line-height: 1.8;
+    margin-bottom: 10px;
+  }
+  .address-hours {
+    color: var(--gold);
+    font-size: 16px;
+    margin-top: 20px;
+  }
+
+  /* ===== REVIEWS ===== */
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+  }
+  .review-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 30px;
+    transition: all 0.3s ease;
+  }
+  .review-card:hover { border-color: var(--gold); }
+  .review-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+  }
+  .review-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    color: var(--bg-dark);
+    font-size: 18px;
+  }
+  .review-name { font-weight: 600; margin-bottom: 4px; }
+  .review-stars { color: var(--gold); font-size: 14px; }
+  .review-text {
+    color: var(--text-muted);
+    line-height: 1.6;
+    font-size: 14px;
+  }
+
+  /* ===== CART ===== */
+  .cart-container { max-width: 800px; margin: 0 auto; }
+  .cart-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 15px;
+    transition: all 0.3s ease;
+  }
+  .cart-item:hover { border-color: var(--gold); }
+  .cart-item-img {
+    width: 80px;
+    height: 80px;
+    border-radius: 10px;
+    background-size: cover;
+    background-position: center;
+    background-color: var(--bg-card-hover);
+    flex-shrink: 0;
+  }
+  .cart-item-info { flex: 1; }
+  .cart-item-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    margin-bottom: 5px;
+  }
+  .cart-item-price { color: var(--gold); font-weight: 600; }
+  .cart-item-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .qty-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--bg-dark);
+    border: 1px solid var(--border);
+    color: var(--text);
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s ease;
+  }
+  .qty-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .remove-btn {
+    background: transparent;
+    border: none;
+    color: #d97757;
+    cursor: pointer;
+    font-size: 20px;
+    padding: 5px 10px;
+    transition: all 0.3s ease;
+  }
+  .remove-btn:hover { transform: scale(1.2); }
+  .cart-total {
+    background: var(--bg-card);
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+    padding: 25px;
+    margin-top: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .cart-total-label { font-size: 18px; color: var(--text); }
+  .cart-total-value { font-size: 24px; color: var(--gold); font-weight: 600; }
+  .checkout-btn {
+    width: 100%;
+    padding: 18px;
+    background: var(--gold);
+    color: var(--bg-dark);
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+  }
+  .checkout-btn:hover { background: var(--gold-light); }
+  .empty-cart {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-muted);
+  }
+  .empty-cart-icon { font-size: 64px; margin-bottom: 20px; opacity: 0.3; }
+
+  /* ===== CHECKOUT FORM ===== */
+  .checkout-form {
+    max-width: 600px;
+    margin: 0 auto;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 40px;
+    animation: fadeIn 0.5s ease;
+  }
+  .checkout-form-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: var(--gold);
+    margin-bottom: 10px;
+    text-align: center;
+  }
+  .checkout-form-sub {
+    text-align: center;
+    color: var(--text-muted);
+    margin-bottom: 30px;
+    font-size: 14px;
+  }
+  .checkout-summary {
+    background: var(--bg-dark);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 25px;
+  }
+  .checkout-summary-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+  .checkout-summary-total {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 12px;
+    margin-top: 10px;
+    border-top: 1px solid var(--border);
+    font-weight: 600;
+    color: var(--gold);
+    font-size: 16px;
+  }
+  .back-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+  }
+  .back-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  /* ===== THANK YOU ===== */
+  .thank-you {
+    max-width: 600px;
+    margin: 0 auto;
+    background: var(--bg-card);
+    border: 1px solid var(--gold);
+    border-radius: 20px;
+    padding: 60px 40px;
+    text-align: center;
+    animation: fadeIn 0.6s ease;
+  }
+  .thank-you-icon {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 30px;
+    font-size: 50px;
+    animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes popIn {
+    0% { transform: scale(0); }
+    100% { transform: scale(1); }
+  }
+  .thank-you-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: var(--gold);
+    margin-bottom: 15px;
+  }
+  .thank-you-text {
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 30px;
+    font-size: 16px;
+  }
+  .thank-you-btn {
+    padding: 14px 36px;
+    background: var(--gold);
+    color: var(--bg-dark);
+    border: none;
+    border-radius: 50px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 14px;
+  }
+  .thank-you-btn:hover { background: var(--gold-light); }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--bg-card);
+    border-top: 1px solid var(--border);
+    padding: 60px 40px 30px;
+    margin-top: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .footer-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('https://image.qwenlm.ai/public_source/fac18e0a-826d-42eb-b71a-f437dd55fe16/152c7284f-8126-4469-a720-0932d68e77a7.png');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.06;
+    pointer-events: none;
+  }
+  .footer-content { max-width: 1400px; margin: 0 auto; position: relative; z-index: 1; }
+  .footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-bottom: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--border);
+  }
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+  .footer-logo {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-image: url('https://image.qwenlm.ai/public_source/fac18e0a-826d-42eb-b71a-f437dd55fe16/1f63ed21c-00e6-4611-805b-045d3086c4e5.png');
+    background-size: cover;
+    background-position: center;
+    border: 2px solid var(--gold);
+  }
+  .footer-brand-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--gold);
+    letter-spacing: 2px;
+  }
+  .social-links { display: flex; gap: 15px; }
+  .social-link {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--bg-dark);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 20px;
+    transition: all 0.3s ease;
+  }
+  .social-link:hover {
+    background: var(--gold);
+    color: var(--bg-dark);
+    border-color: var(--gold);
+    transform: translateY(-3px);
+  }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .footer-copy {
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+  .developer-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+  .developer-name {
+    color: var(--gold);
+    font-weight: 600;
+    font-size: 18px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  .developer-name:hover {
+    color: var(--gold-light);
+    text-shadow: 0 0 10px rgba(201, 169, 97, 0.5);
+    transform: scale(1.05);
+  }
+
+  /* ===== TOAST ===== */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--gold);
+    color: var(--bg-dark);
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-weight: 600;
+    z-index: 1000;
+    opacity: 0;
+    transition: all 0.4s ease;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    header { padding: 15px 20px; }
+    header.scrolled { padding: 12px 20px; }
+    .section { padding: 60px 20px; }
+    .hero { padding: 100px 20px 40px; }
+    .hero-logo { width: 160px; height: 160px; }
+    .menu-panel { width: 100%; }
+    .form-container, .checkout-form, .thank-you { padding: 30px 20px; }
+    .cart-item { flex-wrap: wrap; }
+    footer { padding: 40px 20px 20px; }
+    .footer-top { flex-direction: column; text-align: center; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .logo-text { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LUXURY LOADER -->
+<div id="loader">
+  <div class="loader-logo-wrapper">
+    <div class="loader-ring loader-ring-1"></div>
+    <div class="loader-ring loader-ring-2"></div>
+    <div class="particle" style="--tx: -80px; --ty: -60px;"></div>
+    <div class="particle" style="--tx: 80px; --ty: -40px;"></div>
+    <div class="particle" style="--tx: -60px; --ty: 70px;"></div>
+    <div class="particle" style="--tx: 70px; --ty: 60px;"></div>
+    <div class="particle" style="--tx: -90px; --ty: 10px;"></div>
+    <div class="particle" style="--tx: 90px; --ty: -20px;"></div>
+    <div class="loader-logo"></div>
+  </div>
+  <div class="loader-text">
+    <span>W</span><span>e</span><span>l</span><span>H</span><span>o</span><span>m</span><span>e</span>
+  </div>
+  <div class="loader-bar-container">
+    <div class="loader-bar"></div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header id="header">
+  <div class="logo-area" onclick="showHome()">
+    <div class="logo-img"></div>
+    <div class="logo-text">WelHome</div>
+  </div>
+  <div class="header-right">
+    <div class="lang-switch">
+      <button class="lang-btn active" data-lang="ru">RU</button>
+      <button class="lang-btn" data-lang="tj">TJ</button>
+    </div>
+    <button class="cart-btn" onclick="showSection('cart')" aria-label="Корзина">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <path d="M16 10a4 4 0 01-8 0"/>
+      </svg>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+    <button class="burger" id="burgerBtn" aria-label="Меню">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<!-- MENU -->
+<div class="menu-overlay" id="menuOverlay"></div>
+<nav class="menu-panel" id="menuPanel">
+  <button class="menu-item" data-section="catalog" data-i18n="menu_catalog">Каталог</button>
+  <button class="menu-item" data-section="contact" data-i18n="menu_contact">Связь</button>
+  <button class="menu-item" data-section="contacts" data-i18n="menu_contacts">Контакты</button>
+  <button class="menu-item" data-section="request" data-i18n="menu_request">Заявка</button>
+  <button class="menu-item" data-section="address" data-i18n="menu_address">Адрес</button>
+  <button class="menu-item" data-section="reviews" data-i18n="menu_reviews">Отзывы о нас</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="heroSection">
+  <div class="hero-bg-image"></div>
+  <div class="hero-content">
+    <div class="hero-logo"></div>
+    <h1 class="hero-title">WelHome</h1>
+    <p class="hero-subtitle" data-i18n="hero_subtitle">Люстры • Декор • Картины</p>
+    <p class="hero-desc" data-i18n="hero_desc">Создаём уют в вашем доме с помощью эксклюзивных люстр, изысканного декора и уникальных картин. Качество, стиль и гармония в каждой детали.</p>
+    <button class="hero-btn" onclick="showSection('catalog')" data-i18n="hero_btn">Смотреть каталог</button>
+  </div>
+</section>
+
+<!-- CATALOG -->
+<section class="section" id="catalog">
+  <h2 class="section-title" data-i18n="catalog_title">Каталог</h2>
+  <p class="section-subtitle" data-i18n="catalog_subtitle">Наши лучшие товары</p>
+  <div class="catalog-filters">
+    <button class="filter-btn active" data-filter="all" data-i18n="filter_all">Все</button>
+    <button class="filter-btn" data-filter="lighting" data-i18n="filter_lighting">Люстры</button>
+    <button class="filter-btn" data-filter="decor" data-i18n="filter_decor">Декор</button>
+    <button class="filter-btn" data-filter="paintings" data-i18n="filter_paintings">Картины</button>
+  </div>
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<!-- CONTACT (Связь) -->
+<section class="section" id="contact">
+  <h2 class="section-title" data-i18n="contact_title">Связь с нами</h2>
+  <p class="section-subtitle" data-i18n="contact_subtitle">Мы всегда на связи</p>
+  <div class="contact-grid">
+    <a href="https://www.instagram.com/welhome.store.tj" target="_blank" class="contact-card">
+      <div class="contact-icon">📷</div>
+      <h3 class="contact-title">Instagram</h3>
+      <p class="contact-value">@welhome.store.tj</p>
+    </a>
+    <a href="https://t.me/welhome_store" target="_blank" class="contact-card">
+      <div class="contact-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+      </div>
+      <h3 class="contact-title">Telegram</h3>
+      <p class="contact-value">@welhome_store</p>
+    </a>
+    <a href="https://wa.me/992900000000" target="_blank" class="contact-card">
+      <div class="contact-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      </div>
+      <h3 class="contact-title">WhatsApp</h3>
+      <p class="contact-value">+992 90 000 00 00</p>
+    </a>
+    <a href="tel:+992900000000" class="contact-card">
+      <div class="contact-icon"></div>
+      <h3 class="contact-title" data-i18n="contact_phone">Телефон</h3>
+      <p class="contact-value">+992 90 000 00 00</p>
+    </a>
+  </div>
+</section>
+
+<!-- CONTACTS (Контакты) -->
+<section class="section" id="contacts">
+  <h2 class="section-title" data-i18n="contacts_title">Контакты</h2>
+  <p class="section-subtitle" data-i18n="contacts_subtitle">Полная информация о магазине</p>
+  <div class="contact-grid">
+    <div class="contact-card">
+      <div class="contact-icon">🏪</div>
+      <h3 class="contact-title" data-i18n="contacts_shop">Название</h3>
+      <p class="contact-value">WelHome Store</p>
+    </div>
+    <div class="contact-card">
+      <div class="contact-icon">📍</div>
+      <h3 class="contact-title" data-i18n="contacts_location">Местоположение</h3>
+      <p class="contact-value" data-i18n="contacts_city">г. Душанбе, Таджикистан</p>
+    </div>
+    <div class="contact-card">
+      <div class="contact-icon">🕐</div>
+      <h3 class="contact-title" data-i18n="contacts_hours">Часы работы</h3>
+      <p class="contact-value" data-i18n="contacts_schedule">Пн-Вс: 9:00 — 21:00</p>
+    </div>
+    <div class="contact-card">
+      <div class="contact-icon">📧</div>
+      <h3 class="contact-title">Email</h3>
+      <p class="contact-value">info@welhome.tj</p>
+    </div>
+    <a href="tel:+992900000000" class="contact-card">
+      <div class="contact-icon">📱</div>
+      <h3 class="contact-title" data-i18n="contacts_mobile">Мобильный</h3>
+      <p class="contact-value">+992 90 000 00 00</p>
+    </a>
+    <a href="https://www.instagram.com/welhome.store.tj" target="_blank" class="contact-card">
+      <div class="contact-icon">📷</div>
+      <h3 class="contact-title">Instagram</h3>
+      <p class="contact-value">@welhome.store.tj</p>
+    </a>
+  </div>
+</section>
+
+<!-- REQUEST -->
+<section class="section" id="request">
+  <h2 class="section-title" data-i18n="request_title">Оставить заявку</h2>
+  <p class="section-subtitle" data-i18n="request_subtitle">Заполните форму и мы свяжемся с вами</p>
+  <div class="form-container">
+    <form id="requestForm" onsubmit="submitForm(event)">
+      <div class="form-group">
+        <label class="form-label" data-i18n="form_name">Ваше имя</label>
+        <input type="text" class="form-input" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label" data-i18n="form_phone">Телефон</label>
+        <input type="tel" class="form-input" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label" data-i18n="form_message">Сообщение</label>
+        <textarea class="form-textarea"></textarea>
+      </div>
+      <button type="submit" class="submit-btn" data-i18n="form_submit">Отправить заявку</button>
+    </form>
+  </div>
+</section>
+
+<!-- ADDRESS -->
+<section class="section" id="address">
+  <h2 class="section-title" data-i18n="address_title">Наш адрес</h2>
+  <p class="section-subtitle" data-i18n="address_subtitle">Приходите к нам в гости</p>
+  <div class="address-container">
+    <div class="address-card">
+      <div class="address-icon"></div>
+      <p class="address-text" data-i18n="address_text">г. Душанбе, Таджикистан<br>ул. Рудаки, 100<br>ТЦ "Мега", 2 этаж</p>
+      <p class="address-hours" data-i18n="address_hours">Ежедневно с 9:00 до 21:00</p>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section" id="reviews">
+  <h2 class="section-title" data-i18n="reviews_title">Отзывы о нас</h2>
+  <p class="section-subtitle" data-i18n="reviews_subtitle">Что говорят наши клиенты</p>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-header">
+        <div class="review-avatar">Ф</div>
+        <div>
+          <div class="review-name">Фарход М.</div>
+          <div class="review-stars">★★★★★</div>
+        </div>
+      </div>
+      <p class="review-text" data-i18n="review1">Купил роскошную люстру — смотрится потрясающе! Качество на высоте, доставка быстрая. Очень доволен!</p>
+    </div>
+    <div class="review-card">
+      <div class="review-header">
+        <div class="review-avatar">Н</div>
+        <div>
+          <div class="review-name">Нигора А.</div>
+          <div class="review-stars">★★★★★</div>
+        </div>
+      </div>
+      <p class="review-text" data-i18n="review2">Заказала декор для гостиной — всё идеально подошло. Консультанты помогли с выбором. Рекомендую!</p>
+    </div>
+    <div class="review-card">
+      <div class="review-header">
+        <div class="review-avatar">С</div>
+        <div>
+          <div class="review-name">Собир Р.</div>
+          <div class="review-stars">★★★★★</div>
+        </div>
+      </div>
+      <p class="review-text" data-i18n="review3">Картина стала украшением моего кабинета. Отличное качество и адекватные цены. Спасибо WelHome!</p>
+    </div>
+    <div class="review-card">
+      <div class="review-header">
+        <div class="review-avatar">М</div>
+        <div>
+          <div class="review-name">Мадина К.</div>
+          <div class="review-stars">★★★★★</div>
+        </div>
+      </div>
+      <p class="review-text" data-i18n="review4">Второй раз покупаю здесь. Всегда отличный сервис и красивые вещи. Мой дом стал намного уютнее!</p>
+    </div>
+  </div>
+</section>
+
+<!-- CART -->
+<section class="section" id="cart">
+  <h2 class="section-title" data-i18n="cart_title">Корзина</h2>
+  <p class="section-subtitle" data-i18n="cart_subtitle">Ваши выбранные товары</p>
+  <div class="cart-container" id="cartContainer">
+    <div class="empty-cart">
+      <div class="empty-cart-icon">🛒</div>
+      <p data-i18n="cart_empty">Ваша корзина пуста</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-bg"></div>
+  <div class="footer-content">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo"></div>
+        <div class="footer-brand-text">WelHome</div>
+      </div>
+      <div class="social-links">
+        <a href="https://www.instagram.com/welhome.store.tj" target="_blank" class="social-link" aria-label="Instagram">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <a href="https://t.me/welhome_store" target="_blank" class="social-link" aria-label="Telegram">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        </a>
+        <a href="https://wa.me/992900000000" target="_blank" class="social-link" aria-label="WhatsApp">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 WelHome. <span data-i18n="footer_rights">Все права защищены.</span></div>
+      <div class="developer-info">
+        <span data-i18n="footer_developer">Разработчик сайта</span>
+        <a href="https://t.me/tilloew7" target="_blank" class="developer-name">Анушервон</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== TRANSLATIONS =====
+const translations = {
+  ru: {
+    menu_catalog: 'Каталог',
+    menu_contact: 'Связь',
+    menu_contacts: 'Контакты',
+    menu_request: 'Заявка',
+    menu_address: 'Адрес',
+    menu_reviews: 'Отзывы о нас',
+    hero_subtitle: 'Люстры • Декор • Картины',
+    hero_desc: 'Создаём уют в вашем доме с помощью эксклюзивных люстр, изысканного декора и уникальных картин. Качество, стиль и гармония в каждой детали.',
+    hero_btn: 'Смотреть каталог',
+    catalog_title: 'Каталог',
+    catalog_subtitle: 'Наши лучшие товары',
+    filter_all: 'Все',
+    filter_lighting: 'Люстры',
+    filter_decor: 'Декор',
+    filter_paintings: 'Картины',
+    contact_title: 'Связь с нами',
+    contact_subtitle: 'Мы всегда на связи',
+    contact_phone: 'Телефон',
+    contacts_title: 'Контакты',
+    contacts_subtitle: 'Полная информация о магазине',
+    contacts_shop: 'Название',
+    contacts_location: 'Местоположение',
+    contacts_city: 'г. Душанбе, Таджикистан',
+    contacts_hours: 'Часы работы',
+    contacts_schedule: 'Пн-Вс: 9:00 — 21:00',
+    contacts_mobile: 'Мобильный',
+    request_title: 'Оставить заявку',
+    request_subtitle: 'Заполните форму и мы свяжемся с вами',
+    form_name: 'Ваше имя',
+    form_phone: 'Телефон',
+    form_message: 'Сообщение',
+    form_submit: 'Отправить заявку',
+    address_title: 'Наш адрес',
+    address_subtitle: 'Приходите к нам в гости',
+    address_text: 'г. Душанбе, Таджикистан<br>ул. Рудаки, 100<br>ТЦ "Мега", 2 этаж',
+    address_hours: 'Ежедневно с 9:00 до 21:00',
+    reviews_title: 'Отзывы о нас',
+    reviews_subtitle: 'Что говорят наши клиенты',
+    review1: 'Купил роскошную люстру — смотрится потрясающе! Качество на высоте, доставка быстрая. Очень доволен!',
+    review2: 'Заказала декор для гостиной — всё идеально подошло. Консультанты помогли с выбором. Рекомендую!',
+    review3: 'Картина стала украшением моего кабинета. Отличное качество и адекватные цены. Спасибо WelHome!',
+    review4: 'Второй раз покупаю здесь. Всегда отличный сервис и красивые вещи. Мой дом стал намного уютнее!',
+    cart_title: 'Корзина',
+    cart_subtitle: 'Ваши выбранные товары',
+    cart_empty: 'Ваша корзина пуста',
+    add_to_cart: 'В корзину',
+    added: 'Добавлено',
+    total: 'Итого',
+    checkout: 'Оформить заказ',
+    checkout_title: 'Оформление заказа',
+    checkout_sub: 'Заполните данные для доставки',
+    checkout_name: 'Ваше имя',
+    checkout_phone: 'Номер телефона',
+    checkout_address: 'Адрес доставки',
+    checkout_comment: 'Комментарий к заказу',
+    checkout_submit: 'Подтвердить заказ',
+    back: '← Назад',
+    thanks_title: 'Спасибо за заказ!',
+    thanks_text: 'Ваш заказ успешно принят. Мы свяжемся с вами в ближайшее время для подтверждения деталей доставки. Благодарим за покупку в WelHome!',
+    thanks_btn: 'Вернуться в каталог',
+    form_success: 'Заявка отправлена! Мы свяжемся с вами.',
+    added_to_cart: 'Товар добавлен в корзину',
+    footer_rights: 'Все права защищены.',
+    footer_developer: 'Разработчик сайта'
+  },
+  tj: {
+    menu_catalog: 'Каталог',
+    menu_contact: 'Тамос',
+    menu_contacts: 'Тамосҳо',
+    menu_request: 'Дархост',
+    menu_address: 'Суроға',
+    menu_reviews: 'Баҳоҳо',
+    hero_subtitle: 'Чароғҳо • Ороиш • Расмҳо',
+    hero_desc: 'Мо бо ёрии чароғҳои махсус, ороиши нозук ва расмҳои нодир дар хонаи шумо оромӣ эҷод мекунем. Сифат, услуб ва ҳамоҳангӣ дар ҳар як ҷузъиёт.',
+    hero_btn: 'Дидани каталог',
+    catalog_title: 'Каталог',
+    catalog_subtitle: 'Маҳсулоти беҳтарини мо',
+    filter_all: 'Ҳама',
+    filter_lighting: 'Чароғҳо',
+    filter_decor: 'Ороиш',
+    filter_paintings: 'Расмҳо',
+    contact_title: 'Тамос бо мо',
+    contact_subtitle: 'Мо ҳамеша дар тамос ҳастем',
+    contact_phone: 'Телефон',
+    contacts_title: 'Тамосҳо',
+    contacts_subtitle: 'Маълумоти пурра дар бораи мағоза',
+    contacts_shop: 'Ном',
+    contacts_location: 'Ҷойгиршавӣ',
+    contacts_city: 'ш. Душанбе, Тоҷикистон',
+    contacts_hours: 'Соатҳои корӣ',
+    contacts_schedule: 'Дш-Яш: 9:00 — 21:00',
+    contacts_mobile: 'Мобилӣ',
+    request_title: 'Гузоштани дархост',
+    request_subtitle: 'Формаро пур кунед ва мо бо шумо тамос мегирем',
+    form_name: 'Номи шумо',
+    form_phone: 'Телефон',
+    form_message: 'Паём',
+    form_submit: 'Фиристодани дархост',
+    address_title: 'Суроғаи мо',
+    address_subtitle: 'Ба назди мо биёед',
+    address_text: 'ш. Душанбе, Тоҷикистон<br>кӯч. Рӯдакӣ, 100<br>ТЦ "Мега", ошёнаи 2',
+    address_hours: 'Ҳар рӯз аз 9:00 то 21:00',
+    reviews_title: 'Баҳоҳо',
+    reviews_subtitle: 'Муштариёни мо чӣ мегӯянд',
+    review1: 'Чароғи зебо харидам — ҳайратовар менамояд! Сифат баланд, расонидан зуд. Хеле хурсандам!',
+    review2: 'Ороиш барои меҳмонхона фармоиш додам — ҳама мувофиқ омад. Маслиҳатгарон дар интихоб кӯмак карданд.',
+    review3: 'Расм ороиши кабинети ман шуд. Сифати аъло ва нархҳои мувофиқ. Ташаккур WelHome!',
+    review4: 'Бори дуюм аз ин ҷо мехарам. Ҳамеша хизматрасонии аъло ва ашёҳои зебо. Хонам хеле оромтар шуд!',
+    cart_title: 'Сабад',
+    cart_subtitle: 'Маҳсулоти интихобкардаи шумо',
+    cart_empty: 'Сабади шумо холӣ аст',
+    add_to_cart: 'Ба сабад',
+    added: 'Илова шуд',
+    total: 'Ҷамъ',
+    checkout: 'Расмият кардан',
+    checkout_title: 'Расмият кардани фармоиш',
+    checkout_sub: 'Маълумот барои расониданро пур кунед',
+    checkout_name: 'Номи шумо',
+    checkout_phone: 'Рақами телефон',
+    checkout_address: 'Суроғаи расонидан',
+    checkout_comment: 'Шарҳ ба фармоиш',
+    checkout_submit: 'Тасдиқ кардани фармоиш',
+    back: '← Бозгашт',
+    thanks_title: 'Ташаккур барои фармоиш!',
+    thanks_text: 'Фармоиши шумо бомуваффақият қабул шуд. Мо ба наздикӣ бо шумо барои тасдиқи ҷузъиёти расонидан тамос мегирем. Ташаккур барои харид аз WelHome!',
+    thanks_btn: 'Бозгашт ба каталог',
+    form_success: 'Дархост фиристода шуд! Мо бо шумо тамос мегирем.',
+    added_to_cart: 'Маҳсулот ба сабад илова шуд',
+    footer_rights: 'Ҳамаи ҳуқуқҳо ҳифз шудаанд.',
+    footer_developer: 'Таҳиякунандаи сайт'
+  }
+};
+
+let currentLang = 'ru';
+let cart = [];
+
+// ===== PRODUCTS =====
+const products = [
+  {
+    id: 1,
+    category: 'lighting',
+    name: { ru: 'Люстра "Кристалл"', tj: 'Чароғи "Кристалл"' },
+    desc: { ru: 'Хрустальная люстра с золотым каркасом', tj: 'Чароғи хрусталӣ бо чаҳорчӯбаи тиллоӣ' },
+    price: 5500,
+    image: 'https://image.qwenlm.ai/public_source/fac18e0a-826d-42eb-b71a-f437dd55fe16/124a77e4e-585b-43b7-83a1-affd5c5b3ac9.png'
+  },
+  {
+    id: 2,
+    category: 'lighting',
+    name: { ru: 'Подвес "Кольцо"', tj: 'Чароғи "Ҳалқа"' },
+    desc: { ru: 'Современная подвесная люстра', tj: 'Чароғи овезаи муосир' },
+    price: 4200,
+    image: 'https://image.qwenlm.ai/public_source/fac18e0a-826d-42eb-b71a-f437dd55fe16/114d809e4-b8df-433e-b6c8-c072c645812c.png'
+  },
+  {
+    id: 3,
+    category: 'lighting',
+    name: { ru: 'Люстра "Классика"', tj: 'Чароғи "Классика"' },
+    desc: { ru: 'Элегантная классическая люстра', tj: 'Чароғи классикии элегантӣ' },
+    price: 7800,
+    image: 'https://image.qwenlm.ai/public_source/fac18e0a-826d-42eb-b71a-f437dd55fe16/124a77e4e-585b-43b7-83a1-affd5c5b3ac9.png'
+  },
+  {
+    id: 4,
+    category: 'decor',
+    name: { ru: 'Зеркало "Барокко"', tj: 'Оинаи "Барокко"' },
+    desc: { ru: 'Декоративное зеркало в золотой раме', tj: 'Оинаи ороишӣ дар чаҳорчӯбаи тиллоӣ' },
+    price: 2800,
+    image: 'https://image.qwenlm.ai/public_source/fac18e0a-826d-42eb-b71a-f437dd55fe16/14aeaf10a-ea0f-4a83-acd1-d3f5372fc29e.png'
+  },
+  {
+    id: 5,
+    category: 'decor',
+    name: { ru: 'Ваза "Мрамор"', tj: 'Гулдон "Мармар"' },
+    desc: { ru: 'Изысканная ваза из мрамора', tj: 'Гулдони нозуки мармарӣ' },
+    price: 1200,
+    image: 'https://image.qwenlm.ai/public_source/fac18e0a-826d-42eb-b71a-f437dd55fe16/17d00ea37-110d-4270-9990-e1b7a7a0f7ee.png'
+  },
+  {
+    id: 6,
+    category: 'decor',
+    name: { ru: 'Часы "Антик"', tj: 'Соат "Антик"' },
+    desc: { ru: 'Настенные часы в винтажном стиле', tj: 'Соати деворӣ дар услуби винтажӣ' },
+    price: 3500,
+    image: 'https://image.qwenlm.ai/public_source/fac18e0a-826d-42eb-b71a-f437dd55fe16/1266e2368-92af-49e0-b929-77c1dfaf36c0.png'
+  },
+  {
+    id: 7,
+    category: 'paintings',
+    name: { ru: 'Картина "Абстракция"', tj: 'Расм "Абстрактсия"' },
+    desc: { ru: 'Современная абстрактная картина', tj: 'Расми абстрактии муосир' },
+    price: 1500,
+    image: 'https://image.qwenlm.ai/public_source/fac18e0a-826d-42eb-b71a-f437dd55fe16/1a1363632-eb99-4e08-a32c-bbe922066a1c.png'
+  },
+  {
+    id: 8,
+    category: 'paintings',
+    name: { ru: 'Картина "Пейзаж"', tj: 'Расм "Манзара"' },
+    desc: { ru: 'Картина с видом природы', tj: 'Расм бо манзараи табиат' },
+    price: 2200,
+    image: 'https://image.qwenlm.ai/public_source/fac18e0a-826d-42eb-b71a-f437dd55fe16/18685b8a8-8d40-4de8-bf5f-c7f9ed4f3e64.png'
+  },
+  {
+    id: 9,
+    category: 'paintings',
+    name: { ru: 'Картина "Модерн"', tj: 'Расм "Модерн"' },
+    desc: { ru: 'Картина в стиле модерн', tj: 'Расм дар услуби модерн' },
+    price: 1800,
+    image: 'https://image.qwenlm.ai/public_source/fac18e0a-826d-42eb-b71a-f437dd55fe16/1dd12c66c-3560-45c9-8c97-35b6fe498f24.png'
+  }
+];
+
+// ===== LOADER =====
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hidden');
+  }, 4500);
+});
+
+// ===== HEADER SCROLL =====
+window.addEventListener('scroll', () => {
+  const header = document.getElementById('header');
+  if (window.scrollY > 50) header.classList.add('scrolled');
+  else header.classList.remove('scrolled');
+});
+
+// ===== BURGER MENU =====
+const burgerBtn = document.getElementById('burgerBtn');
+const menuPanel = document.getElementById('menuPanel');
+const menuOverlay = document.getElementById('menuOverlay');
+
+burgerBtn.addEventListener('click', () => {
+  burgerBtn.classList.toggle('active');
+  menuPanel.classList.toggle('active');
+  menuOverlay.classList.toggle('active');
+});
+
+menuOverlay.addEventListener('click', () => {
+  burgerBtn.classList.remove('active');
+  menuPanel.classList.remove('active');
+  menuOverlay.classList.remove('active');
+});
+
+document.querySelectorAll('.menu-item').forEach(item => {
+  item.addEventListener('click', () => {
+    const section = item.dataset.section;
+    showSection(section);
+    burgerBtn.classList.remove('active');
+    menuPanel.classList.remove('active');
+    menuOverlay.classList.remove('active');
+  });
+});
+
+// ===== SECTIONS =====
+function showHome() {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showSection(sectionId) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  const section = document.getElementById(sectionId);
+  if (section) {
+    section.classList.add('active');
+    setTimeout(() => {
+      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 50);
+  }
+  if (sectionId === 'cart') renderCart();
+}
+
+// ===== LANGUAGE =====
+document.querySelectorAll('.lang-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentLang = btn.dataset.lang;
+    applyTranslations();
+    renderProducts(currentFilter);
+    renderCart();
+  });
+});
+
+function applyTranslations() {
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    if (translations[currentLang][key]) {
+      if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+        el.placeholder = translations[currentLang][key];
+      } else {
+        el.innerHTML = translations[currentLang][key];
+      }
+    }
+  });
+}
+
+// ===== PRODUCTS =====
+let currentFilter = 'all';
+
+function renderProducts(filter = 'all') {
+  const grid = document.getElementById('productsGrid');
+  const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+  
+  grid.innerHTML = filtered.map((p, i) => {
+    const inCart = cart.find(c => c.id === p.id);
+    const catName = p.category === 'lighting' 
+      ? (currentLang === 'ru' ? 'Люстры' : 'Чароғҳо') 
+      : p.category === 'decor' 
+      ? (currentLang === 'ru' ? 'Декор' : 'Ороиш') 
+      : (currentLang === 'ru' ? 'Картины' : 'Расмҳо');
+    return `
+      <div class="product-card" style="animation-delay: ${i * 0.1}s">
+        <div class="product-img" style="background-image: url('${p.image}')"></div>
+        <div class="product-info">
+          <div class="product-category">${catName}</div>
+          <h3 class="product-name">${p.name[currentLang]}</h3>
+          <p class="product-desc">${p.desc[currentLang]}</p>
+          <div class="product-bottom">
+            <div class="product-price">${p.price.toLocaleString()} TJS</div>
+            <button class="add-cart-btn ${inCart ? 'added' : ''}" onclick="addToCart(${p.id}, this)">
+              ${inCart ? translations[currentLang].added : translations[currentLang].add_to_cart}
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentFilter = btn.dataset.filter;
+    renderProducts(currentFilter);
+  });
+});
+
+// ===== CART =====
+function addToCart(productId, btn) {
+  const existing = cart.find(c => c.id === productId);
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({ id: productId, qty: 1 });
+  }
+  updateCartCount();
+  if (btn) {
+    btn.classList.add('added');
+    btn.textContent = translations[currentLang].added;
+  }
+  showToast(translations[currentLang].added_to_cart);
+}
+
+function removeFromCart(productId) {
+  cart = cart.filter(c => c.id !== productId);
+  updateCartCount();
+  renderCart();
+  renderProducts(currentFilter);
+}
+
+function updateQty(productId, delta) {
+  const item = cart.find(c => c.id === productId);
+  if (item) {
+    item.qty += delta;
+    if (item.qty <= 0) {
+      removeFromCart(productId);
+      return;
+    }
+  }
+  updateCartCount();
+  renderCart();
+}
+
+function updateCartCount() {
+  const count = cart.reduce((sum, c) => sum + c.qty, 0);
+  document.getElementById('cartCount').textContent = count;
+}
+
+function renderCart() {
+  const container = document.getElementById('cartContainer');
+  if (cart.length === 0) {
+    container.innerHTML = `
+      <div class="empty-cart">
+        <div class="empty-cart-icon">🛒</div>
+        <p>${translations[currentLang].cart_empty}</p>
+      </div>
+    `;
+    return;
+  }
+  
+  let total = 0;
+  const items = cart.map(c => {
+    const p = products.find(pr => pr.id === c.id);
+    const itemTotal = p.price * c.qty;
+    total += itemTotal;
+    return `
+      <div class="cart-item">
+        <div class="cart-item-img" style="background-image: url('${p.image}')"></div>
+        <div class="cart-item-info">
+          <div class="cart-item-name">${p.name[currentLang]}</div>
+          <div class="cart-item-price">${p.price.toLocaleString()} TJS × ${c.qty} = ${itemTotal.toLocaleString()} TJS</div>
+        </div>
+        <div class="cart-item-controls">
+          <button class="qty-btn" onclick="updateQty(${p.id}, -1)">−</button>
+          <span>${c.qty}</span>
+          <button class="qty-btn" onclick="updateQty(${p.id}, 1)">+</button>
+          <button class="remove-btn" onclick="removeFromCart(${p.id})">🗑</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+  
+  container.innerHTML = `
+    ${items}
+    <div class="cart-total">
+      <div class="cart-total-label">${translations[currentLang].total}:</div>
+      <div class="cart-total-value">${total.toLocaleString()} TJS</div>
+    </div>
+    <button class="checkout-btn" onclick="showCheckoutForm()">${translations[currentLang].checkout}</button>
+  `;
+}
+
+// ===== CHECKOUT FORM =====
+function showCheckoutForm() {
+  const container = document.getElementById('cartContainer');
+  let total = 0;
+  const summaryItems = cart.map(c => {
+    const p = products.find(pr => pr.id === c.id);
+    const itemTotal = p.price * c.qty;
+    total += itemTotal;
+    return `<div class="checkout-summary-item">
+      <span>${p.name[currentLang]} × ${c.qty}</span>
+      <span>${itemTotal.toLocaleString()} TJS</span>
+    </div>`;
+  }).join('');
+  
+  container.innerHTML = `
+    <div class="checkout-form">
+      <button class="back-btn" onclick="renderCart()">${translations[currentLang].back}</button>
+      <h3 class="checkout-form-title">${translations[currentLang].checkout_title}</h3>
+      <p class="checkout-form-sub">${translations[currentLang].checkout_sub}</p>
+      
+      <div class="checkout-summary">
+        ${summaryItems}
+        <div class="checkout-summary-total">
+          <span>${translations[currentLang].total}:</span>
+          <span>${total.toLocaleString()} TJS</span>
+        </div>
+      </div>
+      
+      <form onsubmit="submitOrder(event)">
+        <div class="form-group">
+          <label class="form-label">${translations[currentLang].checkout_name}</label>
+          <input type="text" class="form-input" id="orderName" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">${translations[currentLang].checkout_phone}</label>
+          <input type="tel" class="form-input" id="orderPhone" required placeholder="+992 __ ___ __ __">
+        </div>
+        <div class="form-group">
+          <label class="form-label">${translations[currentLang].checkout_address}</label>
+          <input type="text" class="form-input" id="orderAddress" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">${translations[currentLang].checkout_comment}</label>
+          <textarea class="form-textarea" id="orderComment" rows="3"></textarea>
+        </div>
+        <button type="submit" class="submit-btn">${translations[currentLang].checkout_submit}</button>
+      </form>
+    </div>
+  `;
+}
+
+function submitOrder(e) {
+  e.preventDefault();
+  const name = document.getElementById('orderName').value;
+  const phone = document.getElementById('orderPhone').value;
+  const address = document.getElementById('orderAddress').value;
+  const comment = document.getElementById('orderComment').value;
+  
+  // Clear cart
+  cart = [];
+  updateCartCount();
+  
+  // Show thank you
+  const container = document.getElementById('cartContainer');
+  container.innerHTML = `
+    <div class="thank-you">
+      <div class="thank-you-icon">✓</div>
+      <h3 class="thank-you-title">${translations[currentLang].thanks_title}</h3>
+      <p class="thank-you-text">${translations[currentLang].thanks_text}</p>
+      <button class="thank-you-btn" onclick="showSection('catalog')">${translations[currentLang].thanks_btn}</button>
+    </div>
+  `;
+  
+  showToast(translations[currentLang].thanks_title);
+}
+
+// ===== FORM =====
+function submitForm(e) {
+  e.preventDefault();
+  showToast(translations[currentLang].form_success);
+  e.target.reset();
+}
+
+// ===== TOAST =====
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2500);
+}
+
+// ===== INIT =====
+applyTranslations();
+renderProducts();
+</script>
+
+</body>
+</html>
+
